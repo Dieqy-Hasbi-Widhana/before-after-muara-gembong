@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Before–After Muara Gembong: September 2012 vs September 2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #fff7ed;
+      --border: #fed7aa;
+      --text: #431407;
+      --text-muted: #9a3412;
+      --accent: #f97316;
+      --accent-strong: #ea580c;
+      --accent-amber: #f59e0b;
+      --accent-yellow: #facc15;
+      --badge-before: rgba(194, 65, 12, 0.9);
+      --badge-after: rgba(234, 179, 8, 0.92);
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(194, 65, 12, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .header-meta .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 3.2vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #f8fafc;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      max-width: 68ch;
+    }
+
+    .span-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #e0f2fe;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fffbeb;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+    }
+
+    .tool-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: #ffedd5;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .seg-btn {
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: #7c2d12;
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1px solid #fdba74;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      background: #ffedd5;
+      border-color: #f97316;
+    }
+
+    .icon-btn.active {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Viewer card */
+    .viewer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 2px);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      background: #fffbeb;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      overflow: hidden;
+    }
+
+    /* Slider & Opacity Stage */
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 260px;
+      max-height: 70vh;
+      overflow: hidden;
+      background: #fffbeb;
+      cursor: ew-resize;
+    }
+
+    .compare-stage.vertical {
+      cursor: ns-resize;
+    }
+
+    .compare-stage.fade-mode {
+      cursor: default;
+    }
+
+    .compare-stage.zoomed {
+      cursor: grab;
+    }
+
+    .compare-stage.zoomed.panning {
+      cursor: grabbing;
+    }
+
+    .zoom-layer {
+      position: absolute;
+      inset: 0;
+      transform-origin: center center;
+      transition: transform 0.18s ease-out;
+      will-change: transform;
+    }
+
+    .zoom-layer.no-transition {
+      transition: none;
+    }
+
+    .compare-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      pointer-events: none;
+      max-width: none;
+    }
+
+    .img-after-layer {
+      position: absolute;
+      inset: 0;
+      will-change: clip-path, opacity;
+    }
+
+    /* Labels */
+    .corner-badge {
+      position: absolute;
+      top: 14px;
+      z-index: 6;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #f8fafc;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      pointer-events: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge-before {
+      left: 14px;
+      background: var(--badge-before);
+    }
+
+    .badge-after {
+      right: 14px;
+      background: var(--badge-after);
+      color: #422006;
+      border-color: rgba(254, 240, 138, 0.7);
+    }
+
+    .compare-stage.vertical .badge-before {
+      top: 14px;
+      left: 14px;
+      bottom: auto;
+    }
+
+    .compare-stage.vertical .badge-after {
+      top: auto;
+      bottom: 14px;
+      right: auto;
+      left: 14px;
+    }
+
+    /* Divider & Handle */
+    .divider-line {
+      position: absolute;
+      z-index: 7;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.45), 0 0 18px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    .divider-line.horizontal {
+      top: 0;
+      bottom: 0;
+      width: 2.5px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .divider-line.vertical {
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .divider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #c2410c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(154, 52, 18, 0.35), 0 0 0 3px rgba(251, 146, 60, 0.7);
+      pointer-events: auto;
+      cursor: ew-resize;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .divider-line.vertical .divider-handle {
+      cursor: ns-resize;
+    }
+
+    .divider-handle:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+      box-shadow: 0 10px 28px rgba(154, 52, 18, 0.42), 0 0 0 4px rgba(250, 204, 21, 0.9);
+    }
+
+    .divider-handle svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .divider-line.vertical .divider-handle svg {
+      transform: rotate(90deg);
+    }
+
+    /* Side by side view */
+    .side-by-side {
+      display: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2px;
+      background: var(--border);
+    }
+
+    .side-by-side.active {
+      display: grid;
+    }
+
+    .sbs-panel {
+      position: relative;
+      background: #fffbeb;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .sbs-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Loading & Error overlays */
+    .status-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #fffbeb;
+      color: var(--text);
+      text-align: center;
+      padding: 24px;
+    }
+
+    .status-overlay.hidden {
+      display: none;
+    }
+
+    .spinner {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 3px solid rgba(251, 146, 60, 0.25);
+      border-top-color: var(--accent);
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Controls bar below image */
+    .controls-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: #fffbeb;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .scrubber-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      min-width: 78px;
+    }
+
+    .scrubber-label.right {
+      text-align: right;
+      color: #d97706;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ea580c 0%, #f97316 45%, #f59e0b 75%, #facc15 100%);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 2px solid var(--accent-strong);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 2px solid var(--accent-strong);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #9a3412;
+    }
+
+    .pill-btn:hover {
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+
+    .pct-readout {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .pct-readout strong {
+      color: #c2410c;
+    }
+
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      background: rgba(17, 24, 39, 0.78);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .info-card .tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .info-card .title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .info-card .meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .hint-line {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 0;
+    }
+
+    /* Code Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 780px;
+      max-height: 85vh;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .modal-body {
+      padding: 14px 18px;
+      overflow: auto;
+      background: #020617;
+    }
+
+    .modal-body pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      white-space: pre;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #431407;
+      color: #fef3c7;
+      border: 1px solid #f59e0b;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .app {
+        padding: 14px 12px 28px;
+      }
+
+      .compare-stage {
+        aspect-ratio: 4 / 3;
+      }
+
+      .side-by-side {
+        grid-template-columns: 1fr;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .scrubber-label {
+        min-width: auto;
+        font-size: 11px;
+      }
+
+      .divider-handle {
+        width: 38px;
+        height: 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="toolbar" aria-label="Kontrol tampilan">
+      <div class="tool-group">
+        <div class="segmented" role="tablist" aria-label="Mode perbandingan">
+          <button type="button" class="seg-btn active" id="modeSlider" role="tab" aria-selected="true">Slider Geser</button>
+          <button type="button" class="seg-btn" id="modeFade" role="tab" aria-selected="false">Transparansi</button>
+          <button type="button" class="seg-btn" id="modeSide" role="tab" aria-selected="false">Berdampingan</button>
+        </div>
+        <button type="button" class="icon-btn" id="orientationBtn" title="Ganti arah slider horizontal atau vertikal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+          </svg>
+          <span id="orientationLabel">Horizontal</span>
+        </button>
+      </div>
+
+      <div class="tool-group">
+        <button type="button" class="icon-btn" id="autoPlayBtn" title="Putar animasi geser otomatis">
+          <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <span id="autoPlayLabel">Animasi</span>
+        </button>
+        <button type="button" class="icon-btn" id="zoomOutBtn" title="Perkecil gambar">−</button>
+        <button type="button" class="icon-btn" id="zoomResetBtn" title="Atur ulang zoom">100%</button>
+        <button type="button" class="icon-btn" id="zoomInBtn" title="Perbesar gambar">+</button>
+        <button type="button" class="icon-btn" id="fullscreenBtn" title="Tampilan layar penuh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="viewer-card" id="viewerCard">
+      <div class="stage-wrap">
+        <!-- Slider & Fade stage -->
+        <div class="compare-stage" id="compareStage" aria-label="Area perbandingan citra satelit interaktif">
+          <div class="zoom-layer" id="zoomLayer">
+            <img
+              id="imgBefore"
+              class="compare-img"
+              src="https://raw.githubusercontent.com/Dieqy-Hasbi-Widhana/before-after-muara-gembong/refs/heads/main/September%202012.jpg"
+              alt="Citra satelit Google Earth Muara Gembong September 2012"
+              draggable="false"
+            />
+            <div class="img-after-layer" id="afterLayer">
+              <img
+                id="imgAfter"
+                class="compare-img"
+                src="https://raw.githubusercontent.com/Dieqy-Hasbi-Widhana/before-after-muara-gembong/refs/heads/main/September%202025.jpg"
+                alt="Citra satelit Google Earth Muara Gembong September 2025"
+                draggable="false"
+              />
+            </div>
+          </div>
+
+          <span class="corner-badge badge-before">Before · Sept 2012</span>
+          <span class="corner-badge badge-after">After · Sept 2025</span>
+
+          <div class="divider-line horizontal" id="dividerLine" aria-hidden="true">
+            <div class="divider-handle" id="dividerHandle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+                <polyline points="9 18 3 12 9 6" opacity="0"></polyline>
+                <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="status-overlay" id="loadingOverlay">
+            <div class="spinner" aria-hidden="true"></div>
+            <span style="font-size: 13px; color: #9a3412;">Memuat citra satelit September 2012 &amp; September 2025…</span>
+          </div>
+
+          <div class="status-overlay hidden" id="errorOverlay">
+            <strong style="font-size: 15px;">Gagal memuat salah satu citra satelit</strong>
+            <span style="font-size: 13px; color: #b45309; max-width: 420px;">
+              Pastikan koneksi internet aktif dan URL gambar dapat diakses oleh browser.
+            </span>
+            <button type="button" class="icon-btn" id="retryBtn" style="margin-top: 6px;">Coba Muat Ulang</button>
+          </div>
+        </div>
+
+        <!-- Side by side stage -->
+        <div class="side-by-side" id="sideBySideStage" aria-label="Perbandingan citra satelit berdampingan">
+          <div class="sbs-panel">
+            <img
+              src="https://raw.githubusercontent.com/Dieqy-Hasbi-Widhana/before-after-muara-gembong/refs/heads/main/September%202012.jpg"
+              alt="Citra satelit Muara Gembong September 2012"
+              draggable="false"
+            />
+            <span class="corner-badge badge-before">Before · Sept 2012</span>
+          </div>
+          <div class="sbs-panel">
+            <img
+              src="https://raw.githubusercontent.com/Dieqy-Hasbi-Widhana/before-after-muara-gembong/refs/heads/main/September%202025.jpg"
+              alt="Citra satelit Muara Gembong September 2025"
+              draggable="false"
+            />
+            <span class="corner-badge badge-after">After · Sept 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-footer" id="controlsFooter">
+        <div class="scrubber-row">
+          <span class="scrubber-label" id="scrubberLeft">Sept 2012</span>
+          <input
+            type="range"
+            id="positionRange"
+            min="0"
+            max="100"
+            step="0.1"
+            value="50"
+            aria-label="Atur posisi perbandingan antara September 2012 dan September 2025"
+          />
+          <span class="scrubber-label right" id="scrubberRight">Sept 2025</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const BEFORE_URL = 'https://raw.githubusercontent.com/Dieqy-Hasbi-Widhana/before-after-muara-gembong/refs/heads/main/September%202012.jpg';
+      const AFTER_URL = 'https://raw.githubusercontent.com/Dieqy-Hasbi-Widhana/before-after-muara-gembong/refs/heads/main/September%202025.jpg';
+
+      const compareStage = document.getElementById('compareStage');
+      const sideBySideStage = document.getElementById('sideBySideStage');
+      const zoomLayer = document.getElementById('zoomLayer');
+      const afterLayer = document.getElementById('afterLayer');
+      const dividerLine = document.getElementById('dividerLine');
+      const dividerHandle = document.getElementById('dividerHandle');
+      const positionRange = document.getElementById('positionRange');
+      const controlsFooter = document.getElementById('controlsFooter');
+
+      const imgBefore = document.getElementById('imgBefore');
+      const imgAfter = document.getElementById('imgAfter');
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      const errorOverlay = document.getElementById('errorOverlay');
+      const retryBtn = document.getElementById('retryBtn');
+
+      const modeSliderBtn = document.getElementById('modeSlider');
+      const modeFadeBtn = document.getElementById('modeFade');
+      const modeSideBtn = document.getElementById('modeSide');
+      const orientationBtn = document.getElementById('orientationBtn');
+      const orientationLabel = document.getElementById('orientationLabel');
+
+      const autoPlayBtn = document.getElementById('autoPlayBtn');
+      const autoPlayLabel = document.getElementById('autoPlayLabel');
+      const playIcon = document.getElementById('playIcon');
+
+      const zoomOutBtn = document.getElementById('zoomOutBtn');
+      const zoomResetBtn = document.getElementById('zoomResetBtn');
+      const zoomInBtn = document.getElementById('zoomInBtn');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const viewerCard = document.getElementById('viewerCard');
+
+      const toast = document.getElementById('toast');
+
+      const state = {
+        mode: 'slider', // 'slider' | 'fade' | 'side'
+        orientation: 'horizontal', // 'horizontal' | 'vertical'
+        position: 50, // 0..100 (for slider: divider %; for fade: 2025 opacity = 100 - position)
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        isDraggingDivider: false,
+        isPanning: false,
+        panStartX: 0,
+        panStartY: 0,
+        panOriginX: 0,
+        panOriginY: 0,
+        autoPlay: false,
+        autoDir: -1,
+        rafId: null,
+        lastTime: 0,
+        toastTimer: null
+      };
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+      /* Image Loading State */
+      let loadedCount = 0;
+      let failed = false;
+
+      function checkImages() {
+        loadedCount = 0;
+        failed = false;
+        loadingOverlay.classList.remove('hidden');
+        errorOverlay.classList.add('hidden');
+
+        [imgBefore, imgAfter].forEach(function (img) {
+          if (img.complete && img.naturalWidth > 0) {
+            onImgLoad();
+          } else {
+            img.onload = onImgLoad;
+            img.onerror = onImgError;
+          }
+        });
+      }
+
+      function onImgLoad() {
+        loadedCount += 1;
+        if (loadedCount >= 2 && !failed) {
+          loadingOverlay.classList.add('hidden');
+          adjustAspectFromImage();
+        }
+      }
+
+      function onImgError() {
+        failed = true;
+        loadingOverlay.classList.add('hidden');
+        errorOverlay.classList.remove('hidden');
+      }
+
+      function adjustAspectFromImage() {
+        if (imgBefore.naturalWidth > 0 && imgBefore.naturalHeight > 0) {
+          const ratio = imgBefore.naturalWidth / imgBefore.naturalHeight;
+          const clamped = Math.max(1.15, Math.min(2.1, ratio));
+          compareStage.style.aspectRatio = String(clamped.toFixed(3));
+          document.querySelectorAll('.sbs-panel').forEach(function (panel) {
+            panel.style.aspectRatio = String(clamped.toFixed(3));
+          });
+        }
+      }
+
+      retryBtn.addEventListener('click', function () {
+        const bust = '?t=' + Date.now();
+        imgBefore.src = BEFORE_URL + bust;
+        imgAfter.src = AFTER_URL + bust;
+        checkImages();
+      });
+
+      /* Rendering */
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function updateZoomTransform() {
+        if (state.zoom <= 1) {
+          state.panX = 0;
+          state.panY = 0;
+        } else {
+          const maxX = (compareStage.clientWidth * (state.zoom - 1)) / 2;
+          const maxY = (compareStage.clientHeight * (state.zoom - 1)) / 2;
+          state.panX = clamp(state.panX, -maxX, maxX);
+          state.panY = clamp(state.panY, -maxY, maxY);
+        }
+        zoomLayer.style.transform =
+          'translate3d(' + state.panX.toFixed(1) + 'px, ' + state.panY.toFixed(1) + 'px, 0) scale(' + state.zoom.toFixed(2) + ')';
+        zoomResetBtn.textContent = Math.round(state.zoom * 100) + '%';
+        compareStage.classList.toggle('zoomed', state.zoom > 1);
+      }
+
+      function renderComparison() {
+        const pct = clamp(state.position, 0, 100);
+        state.position = pct;
+        positionRange.value = pct.toFixed(1);
+
+        if (state.mode === 'slider') {
+          afterLayer.style.opacity = '1';
+          if (state.orientation === 'horizontal') {
+            afterLayer.style.clipPath = 'inset(0 0 0 ' + pct.toFixed(2) + '%)';
+            dividerLine.style.left = pct.toFixed(2) + '%';
+            dividerLine.style.top = '0';
+            dividerLine.classList.add('horizontal');
+            dividerLine.classList.remove('vertical');
+            compareStage.classList.remove('vertical');
+          } else {
+            afterLayer.style.clipPath = 'inset(' + pct.toFixed(2) + '% 0 0 0)';
+            dividerLine.style.top = pct.toFixed(2) + '%';
+            dividerLine.style.left = '0';
+            dividerLine.classList.add('vertical');
+            dividerLine.classList.remove('horizontal');
+            compareStage.classList.add('vertical');
+          }
+          dividerLine.style.display = 'block';
+          compareStage.classList.remove('fade-mode');
+        } else if (state.mode === 'fade') {
+          const opacityAfter = (100 - pct) / 100;
+          afterLayer.style.clipPath = 'inset(0 0 0 0)';
+          afterLayer.style.opacity = opacityAfter.toFixed(3);
+          dividerLine.style.display = 'none';
+          compareStage.classList.remove('vertical');
+          compareStage.classList.add('fade-mode');
+        }
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        const isSlider = mode === 'slider';
+        const isFade = mode === 'fade';
+        const isSide = mode === 'side';
+
+        modeSliderBtn.classList.toggle('active', isSlider);
+        modeSliderBtn.setAttribute('aria-selected', String(isSlider));
+        modeFadeBtn.classList.toggle('active', isFade);
+        modeFadeBtn.setAttribute('aria-selected', String(isFade));
+        modeSideBtn.classList.toggle('active', isSide);
+        modeSideBtn.setAttribute('aria-selected', String(isSide));
+
+        compareStage.style.display = isSide ? 'none' : 'block';
+        sideBySideStage.classList.toggle('active', isSide);
+        controlsFooter.style.display = isSide ? 'none' : 'flex';
+        orientationBtn.style.display = isSlider ? 'inline-flex' : 'none';
+        autoPlayBtn.style.display = isSide ? 'none' : 'inline-flex';
+        zoomOutBtn.style.display = isSide ? 'none' : 'inline-flex';
+        zoomResetBtn.style.display = isSide ? 'none' : 'inline-flex';
+        zoomInBtn.style.display = isSide ? 'none' : 'inline-flex';
+
+        if (isSide && state.autoPlay) {
+          toggleAutoPlay(false);
+        }
+        renderComparison();
+      }
+
+      modeSliderBtn.addEventListener('click', function () { setMode('slider'); });
+      modeFadeBtn.addEventListener('click', function () { setMode('fade'); });
+      modeSideBtn.addEventListener('click', function () { setMode('side'); });
+
+      orientationBtn.addEventListener('click', function () {
+        state.orientation = state.orientation === 'horizontal' ? 'vertical' : 'horizontal';
+        orientationLabel.textContent = state.orientation === 'horizontal' ? 'Horizontal' : 'Vertikal';
+        renderComparison();
+      });
+
+      /* Pointer interaction on stage */
+      function updatePositionFromClient(clientX, clientY) {
+        const rect = compareStage.getBoundingClientRect();
+        if (state.orientation === 'horizontal') {
+          const pct = ((clientX - rect.left) / rect.width) * 100;
+          state.position = clamp(pct, 0, 100);
+        } else {
+          const pct = ((clientY - rect.top) / rect.height) * 100;
+          state.position = clamp(pct, 0, 100);
+        }
+        renderComparison();
+      }
+
+      dividerHandle.addEventListener('pointerdown', function (e) {
+        if (state.mode !== 'slider') return;
+        e.stopPropagation();
+        if (state.autoPlay) toggleAutoPlay(false);
+        state.isDraggingDivider = true;
+        compareStage.setPointerCapture(e.pointerId);
+        updatePositionFromClient(e.clientX, e.clientY);
+      });
+
+      compareStage.addEventListener('pointerdown', function (e) {
+        if (state.mode === 'side') return;
+        if (state.autoPlay) toggleAutoPlay(false);
+
+        if (state.zoom > 1) {
+          state.isPanning = true;
+          state.panStartX = e.clientX;
+          state.panStartY = e.clientY;
+          state.panOriginX = state.panX;
+          state.panOriginY = state.panY;
+          zoomLayer.classList.add('no-transition');
+          compareStage.classList.add('panning');
+          compareStage.setPointerCapture(e.pointerId);
+        } else if (state.mode === 'slider') {
+          state.isDraggingDivider = true;
+          compareStage.setPointerCapture(e.pointerId);
+          updatePositionFromClient(e.clientX, e.clientY);
+        }
+      });
+
+      compareStage.addEventListener('pointermove', function (e) {
+        if (state.isDraggingDivider) {
+          updatePositionFromClient(e.clientX, e.clientY);
+        } else if (state.isPanning) {
+          state.panX = state.panOriginX + (e.clientX - state.panStartX);
+          state.panY = state.panOriginY + (e.clientY - state.panStartY);
+          updateZoomTransform();
+        }
+      });
+
+      function stopPointerDrag() {
+        state.isDraggingDivider = false;
+        if (state.isPanning) {
+          state.isPanning = false;
+          zoomLayer.classList.remove('no-transition');
+          compareStage.classList.remove('panning');
+        }
+      }
+
+      compareStage.addEventListener('pointerup', stopPointerDrag);
+      compareStage.addEventListener('pointercancel', stopPointerDrag);
+      compareStage.addEventListener('lostpointercapture', stopPointerDrag);
+
+      /* Range & Quick Presets */
+      positionRange.addEventListener('input', function () {
+        if (state.autoPlay) toggleAutoPlay(false);
+        state.position = parseFloat(positionRange.value);
+        renderComparison();
+      });
+
+      /* Auto-play sweep animation */
+      function animateSweep(ts) {
+        if (!state.autoPlay) return;
+        if (!state.lastTime) state.lastTime = ts;
+        const dt = (ts - state.lastTime) / 1000;
+        state.lastTime = ts;
+
+        const speed = 28; // % per second
+        state.position += state.autoDir * speed * dt;
+        if (state.position <= 4) {
+          state.position = 4;
+          state.autoDir = 1;
+        } else if (state.position >= 96) {
+          state.position = 96;
+          state.autoDir = -1;
+        }
+        renderComparison();
+        state.rafId = requestAnimationFrame(animateSweep);
+      }
+
+      function toggleAutoPlay(force) {
+        const next = typeof force === 'boolean' ? force : !state.autoPlay;
+        if (state.rafId) {
+          cancelAnimationFrame(state.rafId);
+          state.rafId = null;
+        }
+        state.autoPlay = next;
+        state.lastTime = 0;
+        autoPlayBtn.classList.toggle('active', next);
+        autoPlayLabel.textContent = next ? 'Hentikan' : 'Animasi';
+        playIcon.innerHTML = next
+          ? '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+
+        if (next) {
+          state.rafId = requestAnimationFrame(animateSweep);
+        }
+      }
+
+      autoPlayBtn.addEventListener('click', function () { toggleAutoPlay(); });
+
+      /* Zoom Controls */
+      zoomInBtn.addEventListener('click', function () {
+        state.zoom = clamp(state.zoom + 0.5, 1, 3);
+        updateZoomTransform();
+      });
+
+      zoomOutBtn.addEventListener('click', function () {
+        state.zoom = clamp(state.zoom - 0.5, 1, 3);
+        updateZoomTransform();
+      });
+
+      zoomResetBtn.addEventListener('click', function () {
+        state.zoom = 1;
+        state.panX = 0;
+        state.panY = 0;
+        updateZoomTransform();
+      });
+
+      /* Fullscreen */
+      fullscreenBtn.addEventListener('click', function () {
+        const el = viewerCard;
+        if (document.fullscreenElement) {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+        } else if (el.requestFullscreen) {
+          el.requestFullscreen().catch(function () {
+            showToast('Mode layar penuh tidak didukung di tampilan ini.');
+          });
+        } else {
+          showToast('Mode layar penuh tidak didukung di browser ini.');
+        }
+      });
+
+      /* Init */
+      checkImages();
+      renderComparison();
+      updateZoomTransform();
+    })();
+  </script>
+</body>
+</html>
